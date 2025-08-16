@@ -1,0 +1,386 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0514.2217                               -->
+<workbook original-version='18.1' source-build='2025.2.0 (20252.25.0514.2217)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Sheet1 (Task 5 Equality Table)' inline='true' name='federated.08gz4gr1of3d39187hgpc108yoho' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Task 5 Equality Table' name='excel-direct.15i47ct0ju7c5f1bmhw6m0lh8gkx'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='C:/Users/hp/Downloads/Task 5 Equality Table.xlsx' interpretationMode='0' password='' server='' validate='no' />
+          </named-connection>
+        </named-connections>
+        <relation connection='excel-direct.15i47ct0ju7c5f1bmhw6m0lh8gkx' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:D38:no:A1:D38:0' header='yes' outcome='6'>
+            <column datatype='string' name='Factory' ordinal='0' />
+            <column datatype='string' name='Job Role' ordinal='1' />
+            <column datatype='integer' name='Equality Score' ordinal='2' />
+            <column datatype='string' name='Equality class' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:D38:no:A1:D38:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Factory</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Factory]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Factory</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RIN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Job Role</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Job Role]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Job Role</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RIN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Equality Score</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Equality Score]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Equality Score</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Equality class</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Equality class]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Equality class</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RIN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Equality Class' datatype='string' name='[Calculation_867787394510495744]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF ABS([Equality Score]) &lt;= 10 THEN &quot;Fair&quot;&#13;&#10;ELSEIF ABS([Equality Score]) &lt;= 20 THEN &quot;Unfair&quot;&#13;&#10;ELSE &quot;Highly Discriminative&quot;&#13;&#10;END' />
+      </column>
+      <column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]' role='measure' type='quantitative' />
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='C:/Users/hp/AppData/Local/Temp/TableauTemp/#TableauTemp_046zwcs1nwd5sk1c6fg8j1x4v2dt.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='08/11/2025 12:46:02 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>Factory</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Factory]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Factory</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RIN_S2' />
+              <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Job Role</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Job Role]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Job Role</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>11</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RIN_S2' />
+              <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Equality Score</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Equality Score]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Equality Score</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>21</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Equality class</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Equality class]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Equality class</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RIN_S2' />
+              <object-id>[Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;India&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_4DAE0C8AC07B4148841E30C6EEA67D51'>
+            <properties context=''>
+              <relation connection='excel-direct.15i47ct0ju7c5f1bmhw6m0lh8gkx' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:D38:no:A1:D38:0' header='yes' outcome='6'>
+                  <column datatype='string' name='Factory' ordinal='0' />
+                  <column datatype='string' name='Job Role' ordinal='1' />
+                  <column datatype='integer' name='Equality Score' ordinal='2' />
+                  <column datatype='string' name='Equality class' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sheet1 (Task 5 Equality Table)' name='federated.08gz4gr1of3d39187hgpc108yoho' />
+          </datasources>
+          <datasource-dependencies datasource='federated.08gz4gr1of3d39187hgpc108yoho'>
+            <column caption='Equality Class' datatype='string' name='[Calculation_867787394510495744]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF ABS([Equality Score]) &lt;= 10 THEN &quot;Fair&quot;&#13;&#10;ELSEIF ABS([Equality Score]) &lt;= 20 THEN &quot;Unfair&quot;&#13;&#10;ELSE &quot;Highly Discriminative&quot;&#13;&#10;END' />
+            </column>
+            <column datatype='integer' name='[Equality Score]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_867787394510495744]' derivation='None' name='[none:Calculation_867787394510495744:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Equality Score]' derivation='Sum' name='[sum:Equality Score:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.08gz4gr1of3d39187hgpc108yoho].[sum:Equality Score:qk]' field-type='quantitative' max='-19' min='-127' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.08gz4gr1of3d39187hgpc108yoho].[sum:Equality Score:qk]</rows>
+        <cols>[federated.08gz4gr1of3d39187hgpc108yoho].[none:Calculation_867787394510495744:nk]</cols>
+      </table>
+      <simple-id uuid='{3BAC0106-D4B2-4078-BF38-A35624F2B8B6}' />
+    </worksheet>
+  </worksheets>
+  <windows saved-dpi-scale-factor='1.25' source-height='37'>
+    <window class='worksheet' maximized='true' name='Sheet 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.08gz4gr1of3d39187hgpc108yoho].[none:Calculation_867787394510495744:nk]</field>
+            <field>[federated.08gz4gr1of3d39187hgpc108yoho].[none:Equality class:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{9C7CD881-F052-41ED-AE56-66520062F11F}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Sheet 1' width='192'>
+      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
+      CkfV8PuDBIN+dCC7dDZrrp1MXzyFoteRnZ2FR0+DYxqR9jIjAIqK4QsQ9gXe5dsagewogexx
+      nktkvPQ8BxBinEgAhKtJAISrSQCEq0kAhKtJAISrSQCEq0kAhKtJAISrSQCEq0kAhKtJAISr
+      SQCEq0kAhKtJAISrSQCEq0kAhKtJAISrSQCEq0kAhKtJAISrSQCEq0kAhKtJAISrSQCEq0kA
+      hKtJAISrSQCEq0kAhKtJAISrZcbHow/n2JjJJClHw+czhoqyHaxUgkTSRNENvB6PFGWLMcmw
+      ADik+pvY+Myf2NY7i9s+toIsIN7ZwKZXN3PkZD9GdpTq+cuYMzVfirLFqDJqFXGsJA376jFz
+      ongth3eaTY/seJVYwRI+8ve3cd3ico7u3c7JnuSEzioyQwYFwKGvrYEjLQrVM8vRTx3idNLU
+      4GNmzRT8ukJ2SQVFfoWOrt4JnVZkhsw5BEp28fabu4jUXEVRcB+nj/A76TXzifhPF2VHXFCU
+      nQ7F03ZGFmWbmVGU3dl0gPqGdhzDS1n1HKy9W+iMzmN1aQC6zry5omucbn49syjbGWHNHulr
+      kAYJcN5tthFumh7jjnnedOHgnDFzegYABX/OJKaUZw02QvY38uzuBsysOOuf3gvxJo4fT/LK
+      xiyW1ETQYm30mA7Z+vCi7MFInF3QbJomHo/n3CWmQVO2qqkjzjYSXZ/44mlN08Y8b7oUZRuG
+      gWfYc5eeAVBUfKEohaHB/zq2yd+svRnLHkpuz06OdfRTN38mYY9Kcel6Dh7spqgqjDlUlD1T
+      irLFGKRnAM6iqDo+/7BRU150zcTn86IBU2vm89yGp3mmsYBkWzP+isUURfwTNq/IHBkRgHNk
+      zWLtjQ7Bof9ml87mqjWlg0XZ2nxywjl4pShbjEFmBkDzkjXsCEdRdULhPEITN5HIUBl0HUCI
+      C08CIFxNAiBcTQIgXE0CIFxNAiBcTQIgXE0CIFxNAiBcTQIgXE0CIFxNAiBcTQIgXE0CIFxN
+      AiBcTQIgXE0CIFxNAiBcTQIgXE0CIFxNAiBcTQIgXE0CIFxNAiBcTQIgXE0CIFxNAiBcTQIg
+      XE0CIFxNAiBcLYM+Ht3GTFnYp/qdFFRdR1cVHMfBNlOkTAtF0zEMHTUNKo9E+sucANgtvPDr
+      10jmhgaH1v2UzZzPzJIs4p1H2bxhEwebezDCk5hdu5zZlZOkKFuMKnMC0NtKk1bChy6fzzu1
+      bJpuANCw8xX6J63g5jVlJBu3sX7ndvInXUZpztgK3IR7Zcw2MtnWipOfT9Aw8Hg8eDxedE0F
+      ujje4GXm3KGi7NIKiv1IUbYYk4zZA/QPJAhYHezd3UciZRGIllBemo9X66A3VUDUP5hlRfcP
+      FmVbmVeU7WRaUfZ5zGtb9ug3GgeZU5TdfIiDRweLsqfMnE94Si3zvV1YZgorMcD+LS/QlljN
+      0qrRi7LPLnNO16LskWZ9r9tOtPOaNw2eXzh35vQMAAr+rCjFpX4cVSNogDdYyPScwqHvO7Qc
+      eIVNOw7TX1WEGmsfVpSdpDceh2FF2cNLmi3LSuOi7LEXT+v6xL90GVmU7cmUouysXIpPNUEm
+      6TjZhy+cQ8CjAQ6peBzFF0WjgJKSNg4d6qFoeg5mdxsnkiZVWVKULUaXngE4h0V/Sz2vbTiO
+      EshCS/XSGfMyb2UlfnQqa+azfuM6njteQLKtCe+UOoqlKFuMQYYEwEfxzBpCRRXEEglsNAKh
+      CDnZfhQgp3QO739/Cb3xFMqsOeREIviNiT+kEekvQwKgoBl+Inl+IiN9V9PJiuYjBz3ifGXM
+      dQAhLgYJgHA1CYBwNQmAcDUJgHA1CYBwNQmAcDUJgHA1CYBwNQmAcDUJgHA1CYBwNQmAcDUJ
+      gHC1DPl16Itv1YJKevoTEzpDdVnehC7fjSQAQ9ZePmuiRxATQA6BhKtJAISrSQCEq0kAhKtJ
+      AISrSQCEq0kAhKtJAISrSQCEq0kAhKtJAISrSQCEq0kAhKtJAISrZdSvQzuOjWVZ2LaDoqpo
+      moaqDBZlO7aFZdmgamiaKkXZYkwyKAAmLfvfYtObuzjRaxKaVMbylZdTkesh0XWMza++xv7G
+      LoxoIXPrVjC7PA9D9m9iFBkTAKttHy/v7GDh+27iurwgVryX5NAR3JEdr9CXu4xb1pSTaNzK
+      8zu3kZ97GSVSlC1GkSHbSJNjb+8mVL2A8qgPbAvdFyLk14EumhoMZswrw68r5JRUUuSDjq6+
+      iR5aZIAM2QP00njUAv8Rtm89QjyZwgjlUjl9OlF/Bz2pQnIDQ0XZho+ortNpxYGRi7JN05yQ
+      R3EhpUtR9lify+GvwUQyTROVdO8Jdiy6Thzm0LEObMPLlKpSTDNOb0+c8oop5BlxDu3aweZu
+      lZXLNRRdH1aUrY5alJ0uL8ZfI12Kssf6XKbDvACObWPbp98guWAB2LpzL6lUigVzZ12AUmQF
+      bzBMfqEHR9PxGx6CwWwq585nVn4IgIjfw+tvHaAvVY0aa6fXcsjW3inKTpx3UXamkaLsv4zh
+      8ZxRlH3BzgFi8TiP/u5p3tj69l9/iKGo+LPzKJ0yhcklxWR5QlTO8nBw+zEGhvb8ZrKPpO3H
+      UAspLmnl4KFeLAdS3W2cSKbIlaJsMQb/B7/uSFSom0jEAAAAAElFTkSuQmCC
+    </thumbnail>
+  </thumbnails>
+</workbook>
